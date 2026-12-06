@@ -132,8 +132,11 @@ public partial class BidTrainerPage
         if (CurrentBoardIndex == 0) 
             resultService.RemoveLessonResults(lesson.LessonNr);
         BidTrainerViewModel.Lesson = lesson.LessonNr;
-        boards = PracticeMode ? Enumerable.Range(1, Preferences.Get("NumberOfBoards", 0))
-            .Select(_ => new BoardDto { Deal = shufflingService.Deal(new Random()) }).ToList() : pbn.Boards;
+        if (PracticeMode)
+            boards = [.. Enumerable.Range(1, Preferences.Get("NumberOfBoards", 0)).Select(_ => 
+                new BoardDto { Deal = shufflingService.Deal()})];
+        else
+            boards = pbn.Boards;
     }
 
     private async Task OnBoardCompleted(BoardService.BoardCompletedEventArgs args)

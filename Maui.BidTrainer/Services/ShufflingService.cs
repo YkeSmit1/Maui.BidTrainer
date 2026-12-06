@@ -6,8 +6,9 @@ public class ShufflingService
 {
     private record Card(Face Rank, Suit Suit);
     
-    public Dictionary<Player, string> Deal(Random random)
+    public Dictionary<Player, string> Deal()
     {
+        var random = new Random();        
         var deck = Enum.GetValues<Suit>().Except([Suit.NoTrump])
             .SelectMany(suit => Enum.GetValues<Face>()
                 .Select(rank => new Card(rank, suit)))

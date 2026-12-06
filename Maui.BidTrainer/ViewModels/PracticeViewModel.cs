@@ -17,7 +17,7 @@ public partial class PracticeViewModel(LessonService lessonService) : Observable
     public async Task LoadLessonsAsync()
     {
         var lessons = await lessonService.GetLessonsAsync();
-        Lessons = new ObservableCollection<LessonViewModel>(lessons.Select(x => new LessonViewModel(x)));
+        Lessons = [.. lessons.Select(x => new LessonViewModel(x))];
         OnPropertyChanged(nameof(Lessons));
     }
 
