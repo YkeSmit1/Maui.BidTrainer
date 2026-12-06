@@ -10,7 +10,7 @@ on:
 jobs:
   build:
 
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v6
 
@@ -28,7 +28,7 @@ jobs:
           NUGET_AUTH_TOKEN: ${{secrets.GITHUB_TOKEN}}     
 
       - name: Install MAUI Workloads
-        run: dotnet workload install maui --version 10.0.202
+        run: dotnet workload install maui-ios --version 10.0.202
 
       - name: Restore dependencies
         run: dotnet restore
@@ -63,7 +63,7 @@ jobs:
             /p:RuntimeIdentifier=ios-arm64 \
             /p:CodesignKey="Apple Distribution: Yke Smit (L7Y5LALL64)" \
             /p:CodesignProvision="bidtrainer_distribute" \
-            /p:MtouchUseLlvm=false \
+            /p:MtouchUseLlvm=false
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v7
