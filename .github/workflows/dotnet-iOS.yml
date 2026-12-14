@@ -22,13 +22,13 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '10.0.202'
+          dotnet-version: '10.0.405'
           source-url: https://nuget.pkg.github.com/YkeSmit1/index.json
         env:
           NUGET_AUTH_TOKEN: ${{secrets.GITHUB_TOKEN}}     
 
       - name: Install MAUI Workloads
-        run: dotnet workload install maui --version 10.0.202
+        run: dotnet workload install maui --version 10.0.405
 
       - name: Install certificate
         env:
