@@ -28,7 +28,7 @@ jobs:
           NUGET_AUTH_TOKEN: ${{secrets.GITHUB_TOKEN}}     
 
       - name: Install MAUI Workloads
-        run: dotnet workload install maui-ios --version 10.0.202
+        run: dotnet workload install maui --version 10.0.202
 
       - name: Install certificate
         env:
