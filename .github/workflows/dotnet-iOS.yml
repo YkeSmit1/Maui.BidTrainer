@@ -10,9 +10,12 @@ on:
 jobs:
   build:
 
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v6
+
+      - name: Show installed Xcode versions
+        run: ls -d /Applications/Xcode*      
 
       - name: Setup Xcode version
         uses: maxim-lobanov/setup-xcode@v1
